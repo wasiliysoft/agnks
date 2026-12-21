@@ -1,3 +1,11 @@
-* text eol=crlf
+* text=auto eol=crlf
 
-*.exe binary
+*.[eE][xX][eE] binary
+*.[dD][lL][lL] binary
+*.[vV][xX][dD] binary
+*.[mM][dD][bB] binary
+*.[fF][rR][xX] binary
+*.[oO][cC][xX] binary
+*.[rR][eE][sS] binary
+*.[iI][cC][oO] binary
+*.[bB][mM][pP] binary
