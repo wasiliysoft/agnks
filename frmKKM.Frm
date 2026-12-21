@@ -399,7 +399,7 @@ Begin VB.Form frmKKM
          _ExtentX        =   4630
          _ExtentY        =   1138
          _StockProps     =   78
-         Caption         =   "АНУЛИРОВАТЬ ЧЕК"
+         Caption         =   "СБРОСИТЬ ЧЕК"
          BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
             Name            =   "MS Sans Serif"
             Size            =   8.25
@@ -781,113 +781,55 @@ Dim dC As Double 'результат
 Dim Process As Byte 'действие:(+ 10);(* 20);(- 30)(= 100);
 'Калькулятор выполняет два основных действия сложение и умножение
 Private Sub cmdCalc_Click(Index As Integer)
-Select Case Index
-Case 10 'если точки еще не было, то поднимаем флаг и добавляем справа точку
-    If bpoint = False Then
-        bpoint = True
-        frmKKM.txtKKM.Text = strKKM & ","
-        strKKM = frmKKM.txtKKM.Text
-    End If
-Case 11 'умножение
-    dB = dKKM
-    Select Case Process
-    Case 10
-        dKKM = dA + dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 20
-        dKKM = dA * dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 30
-        dKKM = dA - dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case Else
-    End Select
+    Select Case Index
+        Case 10 ' запятая
+            If bpoint = False Then
+                bpoint = True
+                frmKKM.txtKKM.Text = strKKM & ","
+                strKKM = frmKKM.txtKKM.Text
+            End If
 
-    dA = dKKM
-    Process = 20
-'    dKKM = 0
-    bpoint = False
-    strKKM = "0"
-Case 12 'сложение
-    dB = dKKM
-    Select Case Process
-    Case 10
-        dKKM = dA + dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 20
-        dKKM = dA * dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 30
-        dKKM = dA - dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case Else
-    End Select
-    
-    dA = dKKM
-    Process = 10
-'    dKKM = 0
-    bpoint = False
-    strKKM = "0"
-Case 13 'сброс
-    dA = 0
-    Process = 0
-    dKKM = 0
-    bpoint = False
-    strKKM = "0"
-    frmKKM.txtKKM.Text = "0"
-Case 14 'равно - выполнение процесса
-    dB = dKKM
-    Select Case Process
-    Case 10
-        dKKM = dA + dB
-    Case 20
-        dKKM = dA * dB
-    Case 30
-        dKKM = dA - dB
-    Case Else
-    End Select
-'    dA = 0
-'    dB = 0
-    Process = 0
-    bpoint = False
-    strKKM = "0"
-    frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-Case 15
-    dB = dKKM
-    Select Case Process
-    Case 10
-        dKKM = dA + dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 20
-        dKKM = dA * dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case 30
-        dKKM = dA - dB
-        frmKKM.txtKKM.Text = Format(dKKM, "###0.00")
-    Case Else
-    End Select
-    
-    dA = dKKM
-    Process = 30
-'    dKKM = 0
-    bpoint = False
-    strKKM = "0"
-Case Else
-    'If bpoint = False Then
-    '    dKKM = dKKM * 10 + Index
-    '    frmKKM.txtKKM.Text = CStr(dKKM)
-    '    strKKM = frmKKM.txtKKM.Text
-    'Else
-    If strKKM = "0" Then
-        frmKKM.txtKKM.Text = CStr(Index)
-    Else
-        frmKKM.txtKKM.Text = strKKM & CStr(Index)
-    End If
-        dKKM = CDbl(frmKKM.txtKKM.Text)
-        strKKM = frmKKM.txtKKM.Text
-    'End If
-End Select
+        Case 13 ' сброс
+            dA = 0
+            dB = 0
+            Process = 0
+            dKKM = 0
+            bpoint = False
+            strKKM = "0"
+            frmKKM.txtKKM.Text = "0"
 
+        Case 11, 12, 14, 15 ' математические операции и "равно"
+            dB = dKKM
+            Select Case Process
+                Case 10
+                    dKKM = Int((CCur(dA) + CCur(dB)) * 100 + 0.5@) / 100
+                Case 20
+                    dKKM = Int(CCur(dA * dB) * 100 + 0.5@) / 100
+                Case 30
+                    dKKM = Int((CCur(dA) - CCur(dB)) * 100 + 0.5@) / 100
+            End Select
+
+            frmKKM.txtKKM.Text = Format$(dKKM, "###0.00")
+            dA = dKKM
+            bpoint = False
+            strKKM = "0"
+
+            Select Case Index
+                Case 11: Process = 20 ' умножение
+                Case 12: Process = 10 ' сложение
+                Case 14: Process = 0  ' равно
+                Case 15: Process = 30 ' вычитание
+            End Select
+
+        Case Else ' цифры 0-9
+            If strKKM = "0" Then
+                frmKKM.txtKKM.Text = CStr(Index)
+            Else
+                frmKKM.txtKKM.Text = strKKM & CStr(Index)
+            End If
+            dKKM = CDbl(frmKKM.txtKKM.Text)
+            strKKM = frmKKM.txtKKM.Text
+    End Select
 End Sub
 
 
@@ -908,157 +850,154 @@ Private Sub cmdExitKKM_Click()
 End Sub
 
 Private Sub cmdKKM_Click(Index As Integer)
-Dim i As Integer
-Dim t As Date
+    Dim i           As Integer
+    Dim t           As Date
+    Dim strInput    As String
+    Dim curPrice    As Currency
+    Dim curSumma    As Currency
+    Dim dblQuantity As Double
+    Dim curTotal    As Currency
 
-On Error GoTo err
+    On Error GoTo errHandler
 
-Select Case Index
-Case 0 'продажа
-    'проверка правильного ввода денег
-    If (frmKKM.txtKKM.Visible = True) And (CDbl(frmKKM.txtKKM.Text) > 0) Then
-        Dim dblPrice As Double: dblPrice = gdPrice
-        Dim dblSumma As Double: dblSumma = CDbl(frmKKM.txtKKM.Text)
-        ' Количество с точностью до 1 знака после запятой,
-        ' см. как рассчитывается первоначальная основная сумма
-        Dim dblQuantity As Double: dblQuantity = CDbl(Format(dblSumma / dblPrice, "0.0"))
-        Dim summ1 As Double: summ1 = CDbl(Format(dblQuantity * dblPrice, "0.00"))
-         
-        If (vbYes = MsgBox("Количество:  " & dblQuantity & Chr(13) _
-                     & "Цена:  " & dblPrice & Chr(13) _
-                     & "Сумма:  " & summ1 & Chr(13) & Chr(13) _
-                     & "Продолжить?", vbYesNo + vbQuestion + vbDefaultButton2, "ККМ")) Then
-            'Оформление чека продажи
-            DrvFR.Password = pass
-            DrvFR.CheckType = 1 'Операция - приход
-            DrvFR.Quantity = dblQuantity
-            DrvFR.Price = dblPrice
-            DrvFR.Department = 1
-            DrvFR.Tax1 = 11
-            DrvFR.Tax2 = 0
-            DrvFR.Tax3 = 0
-            DrvFR.Tax4 = 0
-            DrvFR.StringForPrinting = "Газ природный (м.куб.)"
-            DrvFR.PaymentTypeSign = 4 'Признак способа расчета (Полный расчет)
-            DrvFR.PaymentItemSign = 1 'Признак предмета расчета (Товар)
-            DrvFR.FNOperation
+    giErrorKKM = 0
+    gsErrorKKM = ""
 
-            'Закрытие чека с печатью(отрезка по умалчанию выставляется в таблице свойств ККМ)
+    Select Case Index
+        Case 0    'продажа
+            strInput = Trim$(frmKKM.txtKKM.Text)
+
+            If frmKKM.txtKKM.Visible = True Then
+                curPrice = Int(CCur(gdPrice) * 100 + 0.5@) / 100
+                curSumma = CCur(strInput)
+
+                If (curSumma > 0) And (curPrice > 0) Then
+                    ' Количество газа с точностью до 0.1 (математическое округление)
+                    dblQuantity = Int((curSumma / curPrice) * 10 + 0.5) / 10
+
+                    ' Точный расчёт в Currency без перехода в Double (количество переводим в целые десятые доли)
+                    curTotal = Int(curPrice * CLng(dblQuantity * 10) * 10 + 0.5@) / 100
+
+                    If (vbYes = MsgBox("Количество:  " & dblQuantity & Chr$(13) _
+                                & "Цена:  " & Format$(curPrice, "0.00") & Chr$(13) _
+                                & "Сумма:  " & Format$(curTotal, "0.00") & Chr$(13) & Chr$(13) _
+                                & "Продолжить?", vbYesNo + vbQuestion + vbDefaultButton2, "ККМ")) Then
+
+                        ' Регистрация продажи
+                        DrvFR.Password = pass
+                        DrvFR.CheckType = 1 'Операция - приход
+                        DrvFR.Quantity = dblQuantity
+                        DrvFR.Price = curPrice
+                        DrvFR.Department = 1
+                        DrvFR.Tax1 = 11
+                        DrvFR.Tax2 = 0
+                        DrvFR.Tax3 = 0
+                        DrvFR.Tax4 = 0
+                        DrvFR.StringForPrinting = "Газ природный (м.куб.)"
+                        DrvFR.PaymentTypeSign = 4 'Признак способа расчета (Полный расчет)
+                        DrvFR.PaymentItemSign = 1 'Признак предмета расчета (Товар)
+                        DrvFR.FNOperation
+
+                        giErrorKKM = DrvFR.ResultCode
+                        gsErrorKKM = DrvFR.ResultCodeDescription
+
+                        If giErrorKKM = 0 Then
+                            ' Подводим итог: касса сама запишет точную сумму в DrvFR.Summ1
+                            DrvFR.Password = pass
+                            DrvFR.CheckSubTotal 'Подводим итог чека, т.е. в Summ1 заносим все Sale
+
+                            giErrorKKM = DrvFR.ResultCode
+                            gsErrorKKM = DrvFR.ResultCodeDescription
+
+                            ' Жёсткая сверка: совпадает ли итог кассы с суммой из диалогового окна
+                            If (giErrorKKM = 0) And (DrvFR.summ1 <> curTotal) Then
+                                giErrorKKM = -1
+                                gsErrorKKM = "Расхождение сумм! На экране: " & curTotal & ", на кассе: " & DrvFR.summ1
+                            End If
+
+                            If giErrorKKM = 0 Then
+                                'Закрытие чека с печатью(отрезка по умалчанию выставляется в таблице свойств ККМ)
+                                DrvFR.Password = pass
+                                'DrvFR.summ1 = curTotal  '(summ1 уже забит самой ККМ на основе цены и количества)
+                                DrvFR.Summ2 = 0
+                                DrvFR.Summ3 = 0
+                                DrvFR.Summ4 = 0
+                                DrvFR.DiscountOnCheck = 0 'Скидок нет
+                                DrvFR.Tax1 = 11
+                                DrvFR.Tax2 = 0
+                                DrvFR.Tax3 = 0
+                                DrvFR.Tax4 = 0
+                                DrvFR.StringForPrinting = ""
+                                DrvFR.FNCloseCheckEx
+
+                                giErrorKKM = DrvFR.ResultCode
+                                gsErrorKKM = DrvFR.ResultCodeDescription
+                            End If
+
+                            ' Если CheckSubTotal, сверка или CloseCheck вернули ошибку — отменяем открытый чек
+                            If giErrorKKM <> 0 Then
+                                DrvFR.Password = pass
+                                DrvFR.CancelCheck
+                            End If
+                        End If
+                    End If
+                End If
+            End If
+
+        Case 1    'сбросить чек
             DrvFR.Password = pass
-            DrvFR.CheckSubTotal 'Подводим итог чека, т.е. в Summ1 заносим все Sale
-            DrvFR.Password = pass
-            DrvFR.summ1 = summ1
-            DrvFR.Summ2 = 0
-            DrvFR.Summ3 = 0
-            DrvFR.Summ4 = 0
-            DrvFR.DiscountOnCheck = 0 'Скидок нет
-            DrvFR.Tax1 = 11
-            DrvFR.Tax2 = 0
-            DrvFR.Tax3 = 0
-            DrvFR.Tax4 = 0
-            DrvFR.StringForPrinting = ""
-            DrvFR.FNCloseCheckEx
+            DrvFR.CancelCheck
             giErrorKKM = DrvFR.ResultCode
             gsErrorKKM = DrvFR.ResultCodeDescription
-        End If
+
+        Case 2    'отрезать чек
+            DrvFR.Password = pass
+            DrvFR.CutType = True
+            DrvFR.CutCheck
+            giErrorKKM = DrvFR.ResultCode
+            gsErrorKKM = DrvFR.ResultCodeDescription
+
+        Case 3    'продолжить печать
+            DrvFR.Password = pass
+            DrvFR.ContinuePrint
+            giErrorKKM = DrvFR.ResultCode
+            gsErrorKKM = DrvFR.ResultCodeDescription
+
+        Case 4    'денежный ящик
+            DrvFR.Password = pass
+            DrvFR.DrawerNumber = 0
+            DrvFR.OpenDrawer
+            giErrorKKM = DrvFR.ResultCode
+            gsErrorKKM = DrvFR.ResultCodeDescription
+
+        Case 5    'отчёт с гашением
+            DrvFR.Password = txtKKM.Text 'pass
+            DrvFR.PrintReportWithCleaning
+            giErrorKKM = DrvFR.ResultCode
+            gsErrorKKM = DrvFR.ResultCodeDescription
+
+        Case 6    'отчёт без гашения
+            DrvFR.Password = txtKKM.Text 'pass
+            DrvFR.PrintReportWithoutCleaning
+            giErrorKKM = DrvFR.ResultCode
+            gsErrorKKM = DrvFR.ResultCodeDescription
+    End Select
+
+    ' Сначала показываем ошибку выполненной операции (если она была)
+    If giErrorKKM <> 0 Then
+        MsgBox "Ошибка ККМ (" & giErrorKKM & "): " & gsErrorKKM, vbExclamation, "ККМ"
     End If
-    
-Case 1 'продолжить печать после заправки бумаги
-    DrvFR.Password = pass
-'    DrvFR.ContinuePrint 'Переводит ККМ из подрежима 3 в другой
-    DrvFR.CancelCheck
-Case 2 'отрезать чек
-    DrvFR.Password = pass
-    DrvFR.CutType = True
-    DrvFR.CutCheck
 
-Case 3 'ПРОДОЛЖИТЬ ПЕЧАТЬ 'возврат продажи
-    DrvFR.Password = pass
-    DrvFR.ContinuePrint 'Переводит ККМ из подрежима 3 в другой
-    
-'    'проверка правильного ввода денег
-'    If (frmKKM.txtKKM.Visible = True) And (CDbl(frmKKM.txtKKM.Text) > 0) Then
-'        'Оформление чека продажи
-'        DrvFR.Password = pass
-'        DrvFR.Quantity = CDbl(frmKKM.txtKKM.Text)
-'        DrvFR.price = 1
-'        DrvFR.Department = 1
-'        DrvFR.Tax1 = 1
-'        DrvFR.Tax2 = 0
-'        DrvFR.Tax3 = 0
-'        DrvFR.Tax4 = 0
-'        DrvFR.StringForPrinting = "Газ природный"
-'        DrvFR.returnSale
-'        'Закрытие чека с печатью(отрезка по умалчанию выставляется в таблице свойств ККМ)
-'        DrvFR.Password = pass
-'        DrvFR.CheckSubTotal 'Подводим итог чека, т.е. в Summ1 заносим все Sale
-'        DrvFR.Password = pass
-'        DrvFR.Summ1 = CDbl(frmKKM.txtKKM.Text)
-'        DrvFR.Summ2 = 0
-'        DrvFR.Summ3 = 0
-'        DrvFR.Summ4 = 0
-'        DrvFR.DiscountOnCheck = 0 'Скидок нет
-'        DrvFR.Tax1 = 1
-'        DrvFR.Tax2 = 0
-'        DrvFR.Tax3 = 0
-'        DrvFR.Tax4 = 0
-'        DrvFR.StringForPrinting = "===================================="
-'        DrvFR.CloseCheck
-'        giErrorKKM = DrvFR.ResultCode
-'        gsErrorKKM = DrvFR.ResultCodeDescription
-''        If gsРежимККМ <> "" Then
-''           str = gsРежимККМ & "_подрежим " & CStr(giПодРежимККМ) & ":Ошибки " & CStr(giErrorKKM) & "_" & gsErrorKKM
-''        Else
-''           str = CStr(giErrorKKM) & "_" & gsErrorKKM
-''        End If
-'        'Если процедура печати безошибочна, то снимаем флаг печати иначе оставляем флаг
-'        If (giErrorKKM = 0) Then ''And glOperator <> 0 Then
-''            BaseZaprAdd CDbl(frmKKM.txtKKM.Text), 0, 1, glOperator, 4, 2, 2, 0, 0 'Перед печатью чека запись в базе:на сумму указанную в чеке
-''           ZaprRS.AddNew
-''           ZaprRS("DATE") = Now
-''           ZaprRS("GAS") = CDbl(frmKKM.txtKKM.Text)
-''           ZaprRS("NUMBER") = 10
-''           ZaprRS("PRICE") = 1
-''           ZaprRS("OPERATOR") = glOperator
-''           ZaprRS("TYPEZAPR") = 4 'TYPEZAPR чек по возврату продажи без отпуска газа
-''           ZaprRS("TYPEFINISH") = 2 'заправка на сумму
-''           ZaprDN.Update
-'        Else
-'        '!!!надо бы проанализировать ошибку и принять соответствующие действия!!!
-'        End If
-'    End If
-Case 4
-    DrvFR.Password = pass
-    DrvFR.DrawerNumber = 0
-    DrvFR.OpenDrawer
-Case 5
-    DrvFR.GetECRStatus
-    DrvFR.Password = txtKKM.Text 'pass
-    DrvFR.PrintReportWithCleaning
-    
-'    If DrvFR.ResultCode = 0 Then
-'        t = DrvFR.Time
-'        GetLocalTime sys_sync
-'        With sys_sync
-'           .wHour = Hour(t)
-'           .wMinute = Minute(t)
-'           .wSecond = Second(t)
-'        End With
-'        SetLocalTime sys_sync
-'    End If
-    StatusKKM
-Case 6
-     DrvFR.Password = txtKKM.Text 'pass
-     DrvFR.PrintReportWithoutCleaning
-     StatusKKM
-Case Else
+    ' После отчётов обновляем дату, время и режим на форме
+    If (Index = 5) Or (Index = 6) Then
+        StatusKKM
+    End If
 
-End Select
+    Exit Sub
 
-err:
-
+errHandler:
+    MsgBox "Системная ошибка (" & err.Number & "): " & err.Description, vbCritical, "ККМ"
 End Sub
-
 Private Sub Form_Load()
 Dim i As Integer
 If isExtKKM = False Then
