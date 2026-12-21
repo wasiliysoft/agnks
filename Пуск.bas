@@ -29,9 +29,8 @@ Public Function Инициал_Pet48DIO() As String
     'Инициализация
     
         glАдрес = Val("&H2C0") 'Оставляю по умолчанию
-       ' glНомерПлаты = 0
+
         glIRQ = 3
-       ' glРезультат = W_48DIO_Initial(glНомерПлаты, glАдрес, glIRQ)
        glРезультат = DIO_DriverInit(wTotalBoards)
   
     If glРезультат <> DIO_NoError Then

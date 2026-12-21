@@ -3,20 +3,20 @@ Begin VB.Form frmStart
    BorderStyle     =   1  'Fixed Single
    Caption         =   "¿√Õ —   ¡»-40  ""Ã≈“¿Õ"""
    ClientHeight    =   5745
-   ClientLeft      =   -675
-   ClientTop       =   165
+   ClientLeft      =   690
+   ClientTop       =   1305
    ClientWidth     =   9450
    ControlBox      =   0   'False
    Height          =   6150
    KeyPreview      =   -1  'True
-   Left            =   -735
+   Left            =   630
    LinkTopic       =   "Form1"
    LockControls    =   -1  'True
    MaxButton       =   0   'False
    MinButton       =   0   'False
    ScaleHeight     =   5745
    ScaleWidth      =   9450
-   Top             =   -180
+   Top             =   960
    Visible         =   0   'False
    Width           =   9570
    Begin VB.CommandButton cmdDanger 
@@ -60,55 +60,56 @@ Begin VB.Form frmStart
       TabIndex        =   0
       Top             =   0
       Width           =   9435
-      _Version        =   65536
       _ExtentX        =   16642
       _ExtentY        =   10186
-      _StockProps     =   15
-      Caption         =   "Œ ÔÓ„‡ÏÏÂ"
-      TabsPerRow      =   5
-      Tab             =   2
-      TabOrientation  =   0
+      _Version        =   393216
       Tabs            =   5
-      Style           =   0
-      TabMaxWidth     =   0
+      Tab             =   3
+      TabsPerRow      =   5
       TabHeight       =   529
       TabCaption(0)   =   "ƒËÒÍÂÚÌ˚Â"
-      Tab(0).ControlCount=   1
       Tab(0).ControlEnabled=   0   'False
       Tab(0).Control(0)=   "Frame1(0)"
+      Tab(0).ControlCount=   1
       TabCaption(1)   =   "¿Ì‡ÎÓ„Ó‚˚Â"
-      Tab(1).ControlCount=   1
+      TabPicture(1)   =   "Form1.frx":0000
       Tab(1).ControlEnabled=   0   'False
       Tab(1).Control(0)=   "Frame1(1)"
+      Tab(1).ControlCount=   1
       TabCaption(2)   =   "Œ ÔÓ„‡ÏÏÂ"
-      Tab(2).ControlCount=   1
-      Tab(2).ControlEnabled=   -1  'True
+      TabPicture(2)   =   "Form1.frx":001C
+      Tab(2).ControlEnabled=   0   'False
       Tab(2).Control(0)=   "Frame1(2)"
+      Tab(2).ControlCount=   1
       TabCaption(3)   =   "—ıÂÏ‡"
-      Tab(3).ControlCount=   3
-      Tab(3).ControlEnabled=   0   'False
+      TabPicture(3)   =   "Form1.frx":0038
+      Tab(3).ControlEnabled=   -1  'True
       Tab(3).Control(0)=   "Frame1(3)"
+      Tab(3).Control(0).Enabled=   0   'False
       Tab(3).Control(1)=   "tmrTablo"
+      Tab(3).Control(1).Enabled=   0   'False
       Tab(3).Control(2)=   "tmrMotor"
+      Tab(3).Control(2).Enabled=   0   'False
+      Tab(3).ControlCount=   3
       TabCaption(4)   =   "∆ÛÌ‡Î"
-      Tab(4).ControlCount=   1
       Tab(4).ControlEnabled=   0   'False
       Tab(4).Control(0)=   "Frame1(4)"
+      Tab(4).ControlCount=   1
       Begin VB.Timer tmrMotor 
          Enabled         =   0   'False
          Interval        =   100
-         Left            =   -69270
+         Left            =   5730
          Top             =   150
       End
       Begin VB.Timer tmrTablo 
          Interval        =   500
-         Left            =   -68100
+         Left            =   6900
          Top             =   180
       End
       Begin VB.Frame Frame1 
          Height          =   5355
          Index           =   3
-         Left            =   -75000
+         Left            =   0
          TabIndex        =   141
          Top             =   360
          Width           =   9345
@@ -309,7 +310,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   0
                   Left            =   450
-                  Picture         =   "Form1.frx":0000
+                  Picture         =   "Form1.frx":0054
                   Top             =   585
                   Width           =   600
                End
@@ -317,7 +318,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   1
                   Left            =   450
-                  Picture         =   "Form1.frx":03A2
+                  Picture         =   "Form1.frx":03F6
                   Top             =   585
                   Visible         =   0   'False
                   Width           =   600
@@ -326,7 +327,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   2
                   Left            =   450
-                  Picture         =   "Form1.frx":0744
+                  Picture         =   "Form1.frx":0798
                   Top             =   585
                   Visible         =   0   'False
                   Width           =   600
@@ -335,7 +336,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   3
                   Left            =   450
-                  Picture         =   "Form1.frx":0AE6
+                  Picture         =   "Form1.frx":0B3A
                   Top             =   585
                   Visible         =   0   'False
                   Width           =   600
@@ -344,7 +345,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   4
                   Left            =   450
-                  Picture         =   "Form1.frx":0E88
+                  Picture         =   "Form1.frx":0EDC
                   Top             =   585
                   Visible         =   0   'False
                   Width           =   600
@@ -353,7 +354,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   5
                   Left            =   450
-                  Picture         =   "Form1.frx":122A
+                  Picture         =   "Form1.frx":127E
                   Top             =   585
                   Visible         =   0   'False
                   Width           =   600
@@ -361,7 +362,7 @@ Begin VB.Form frmStart
                Begin VB.Image “ÂÏÔÂ‡ÚÛ‡_ƒ¬— 
                   Height          =   480
                   Left            =   120
-                  Picture         =   "Form1.frx":15CC
+                  Picture         =   "Form1.frx":1620
                   Top             =   645
                   Visible         =   0   'False
                   Width           =   300
@@ -440,7 +441,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   0
                   Left            =   375
-                  Picture         =   "Form1.frx":17CE
+                  Picture         =   "Form1.frx":1822
                   Top             =   570
                   Width           =   900
                End
@@ -448,7 +449,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   1
                   Left            =   375
-                  Picture         =   "Form1.frx":1D50
+                  Picture         =   "Form1.frx":1DA4
                   Top             =   570
                   Visible         =   0   'False
                   Width           =   900
@@ -457,7 +458,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   2
                   Left            =   375
-                  Picture         =   "Form1.frx":22D2
+                  Picture         =   "Form1.frx":2326
                   Top             =   570
                   Visible         =   0   'False
                   Width           =   900
@@ -466,7 +467,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   3
                   Left            =   375
-                  Picture         =   "Form1.frx":2854
+                  Picture         =   "Form1.frx":28A8
                   Top             =   570
                   Visible         =   0   'False
                   Width           =   900
@@ -475,7 +476,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   4
                   Left            =   375
-                  Picture         =   "Form1.frx":2DD6
+                  Picture         =   "Form1.frx":2E2A
                   Top             =   570
                   Visible         =   0   'False
                   Width           =   900
@@ -484,7 +485,7 @@ Begin VB.Form frmStart
                   Height          =   600
                   Index           =   5
                   Left            =   375
-                  Picture         =   "Form1.frx":3358
+                  Picture         =   "Form1.frx":33AC
                   Top             =   570
                   Visible         =   0   'False
                   Width           =   900
@@ -587,7 +588,7 @@ Begin VB.Form frmStart
                   EndProperty
                   BevelWidth      =   7
                   Font3D          =   4
-                  Picture         =   "Form1.frx":38DA
+                  Picture         =   "Form1.frx":392E
                End
             End
             Begin Threed.SSPanel SSPanel5 
@@ -920,7 +921,7 @@ Begin VB.Form frmStart
             Begin VB.Image Image3 
                Height          =   435
                Left            =   4425
-               Picture         =   "Form1.frx":64AC
+               Picture         =   "Form1.frx":6500
                Stretch         =   -1  'True
                Top             =   2130
                Width           =   375
@@ -928,7 +929,7 @@ Begin VB.Form frmStart
             Begin VB.Image Image2 
                Height          =   480
                Left            =   4350
-               Picture         =   "Form1.frx":6D76
+               Picture         =   "Form1.frx":6DCA
                Top             =   2445
                Width           =   480
             End
@@ -982,7 +983,7 @@ Begin VB.Form frmStart
             Begin VB.Image imgZaryad 
                Height          =   480
                Left            =   7995
-               Picture         =   "Form1.frx":7640
+               Picture         =   "Form1.frx":7694
                Top             =   120
                Visible         =   0   'False
                Width           =   480
@@ -991,7 +992,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   8535
-               Picture         =   "Form1.frx":794A
+               Picture         =   "Form1.frx":799E
                Top             =   120
                Width           =   480
             End
@@ -1019,7 +1020,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   870
-               Picture         =   "Form1.frx":7C54
+               Picture         =   "Form1.frx":7CA8
                Top             =   1785
                Width           =   480
             End
@@ -1027,7 +1028,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   870
-               Picture         =   "Form1.frx":7F5E
+               Picture         =   "Form1.frx":7FB2
                Top             =   1785
                Visible         =   0   'False
                Width           =   480
@@ -1045,7 +1046,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   600
-               Picture         =   "Form1.frx":8268
+               Picture         =   "Form1.frx":82BC
                Top             =   2355
                Width           =   480
             End
@@ -1053,7 +1054,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   600
-               Picture         =   "Form1.frx":8572
+               Picture         =   "Form1.frx":85C6
                Top             =   2355
                Visible         =   0   'False
                Width           =   480
@@ -1062,7 +1063,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   7230
-               Picture         =   "Form1.frx":887C
+               Picture         =   "Form1.frx":88D0
                Top             =   405
                Width           =   480
             End
@@ -1070,7 +1071,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   5520
-               Picture         =   "Form1.frx":8B86
+               Picture         =   "Form1.frx":8BDA
                Top             =   405
                Width           =   480
             End
@@ -1103,7 +1104,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   4950
-               Picture         =   "Form1.frx":8E90
+               Picture         =   "Form1.frx":8EE4
                Top             =   1485
                Width           =   480
             End
@@ -1111,7 +1112,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   270
-               Picture         =   "Form1.frx":919A
+               Picture         =   "Form1.frx":91EE
                Top             =   1785
                Width           =   480
             End
@@ -1119,7 +1120,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   270
-               Picture         =   "Form1.frx":94A4
+               Picture         =   "Form1.frx":94F8
                Top             =   765
                Width           =   480
             End
@@ -1127,7 +1128,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   555
-               Picture         =   "Form1.frx":97AE
+               Picture         =   "Form1.frx":9802
                Top             =   180
                Visible         =   0   'False
                Width           =   480
@@ -1168,7 +1169,7 @@ Begin VB.Form frmStart
                Enabled         =   0   'False
                BevelWidth      =   8
                Font3D          =   2
-               Picture         =   "Form1.frx":9AB8
+               Picture         =   "Form1.frx":9B0C
             End
             Begin Threed.SSCommand SSCommand2 
                Height          =   1272
@@ -1194,7 +1195,7 @@ Begin VB.Form frmStart
                EndProperty
                BevelWidth      =   10
                Font3D          =   2
-               Picture         =   "Form1.frx":9AD4
+               Picture         =   "Form1.frx":9B28
             End
             Begin Threed.SSCommand SSCommand2 
                Height          =   1272
@@ -1220,7 +1221,7 @@ Begin VB.Form frmStart
                EndProperty
                BevelWidth      =   10
                Font3D          =   2
-               Picture         =   "Form1.frx":9F26
+               Picture         =   "Form1.frx":9F7A
             End
             Begin VB.Label Label6 
                AutoSize        =   -1  'True
@@ -1419,7 +1420,7 @@ Begin VB.Form frmStart
                Height          =   240
                Index           =   0
                Left            =   3525
-               Picture         =   "Form1.frx":A378
+               Picture         =   "Form1.frx":A3CC
                Top             =   2250
                Width           =   150
             End
@@ -1427,7 +1428,7 @@ Begin VB.Form frmStart
                Height          =   240
                Index           =   1
                Left            =   4890
-               Picture         =   "Form1.frx":A47A
+               Picture         =   "Form1.frx":A4CE
                Top             =   2595
                Width           =   150
             End
@@ -1507,7 +1508,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   270
-               Picture         =   "Form1.frx":A57C
+               Picture         =   "Form1.frx":A5D0
                Top             =   1785
                Visible         =   0   'False
                Width           =   480
@@ -1516,7 +1517,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   270
-               Picture         =   "Form1.frx":A886
+               Picture         =   "Form1.frx":A8DA
                Top             =   765
                Visible         =   0   'False
                Width           =   480
@@ -1525,7 +1526,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   4950
-               Picture         =   "Form1.frx":AB90
+               Picture         =   "Form1.frx":ABE4
                Top             =   1485
                Visible         =   0   'False
                Width           =   480
@@ -1534,7 +1535,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   5520
-               Picture         =   "Form1.frx":AE9A
+               Picture         =   "Form1.frx":AEEE
                Top             =   405
                Visible         =   0   'False
                Width           =   480
@@ -1543,7 +1544,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   1
                Left            =   7230
-               Picture         =   "Form1.frx":B1A4
+               Picture         =   "Form1.frx":B1F8
                Top             =   405
                Visible         =   0   'False
                Width           =   480
@@ -1552,7 +1553,7 @@ Begin VB.Form frmStart
                Height          =   480
                Index           =   0
                Left            =   1110
-               Picture         =   "Form1.frx":B4AE
+               Picture         =   "Form1.frx":B502
                Top             =   1380
                Visible         =   0   'False
                Width           =   480
@@ -1625,9 +1626,9 @@ Begin VB.Form frmStart
             ForeColor       =   &H0000FFFF&
             Height          =   3765
             Index           =   3
-            ItemData        =   "Form1.frx":B7B8
+            ItemData        =   "Form1.frx":B80C
             Left            =   7080
-            List            =   "Form1.frx":B7BA
+            List            =   "Form1.frx":B80E
             TabIndex        =   136
             Top             =   600
             Width           =   2055
@@ -1637,9 +1638,9 @@ Begin VB.Form frmStart
             ForeColor       =   &H0000FFFF&
             Height          =   3765
             Index           =   2
-            ItemData        =   "Form1.frx":B7BC
+            ItemData        =   "Form1.frx":B810
             Left            =   4800
-            List            =   "Form1.frx":B7BE
+            List            =   "Form1.frx":B812
             TabIndex        =   135
             Top             =   600
             Width           =   2175
@@ -1649,9 +1650,9 @@ Begin VB.Form frmStart
             ForeColor       =   &H0000FFFF&
             Height          =   3765
             Index           =   1
-            ItemData        =   "Form1.frx":B7C0
+            ItemData        =   "Form1.frx":B814
             Left            =   2400
-            List            =   "Form1.frx":B7C2
+            List            =   "Form1.frx":B816
             TabIndex        =   134
             Top             =   600
             Width           =   2295
@@ -1661,9 +1662,9 @@ Begin VB.Form frmStart
             ForeColor       =   &H0000FFFF&
             Height          =   3765
             Index           =   0
-            ItemData        =   "Form1.frx":B7C4
+            ItemData        =   "Form1.frx":B818
             Left            =   120
-            List            =   "Form1.frx":B7C6
+            List            =   "Form1.frx":B81A
             TabIndex        =   133
             Top             =   600
             Width           =   2175
@@ -1772,7 +1773,7 @@ Begin VB.Form frmStart
       Begin VB.Frame Frame1 
          Height          =   5355
          Index           =   2
-         Left            =   0
+         Left            =   -75000
          TabIndex        =   131
          Top             =   360
          Width           =   9345
@@ -1843,7 +1844,7 @@ Begin VB.Form frmStart
          Begin VB.Image Image1 
             Height          =   1365
             Left            =   4455
-            Picture         =   "Form1.frx":B7C8
+            Picture         =   "Form1.frx":B81C
             Stretch         =   -1  'True
             Top             =   225
             Width           =   825
@@ -3223,15 +3224,25 @@ Private Sub cmdDanger_Click()
         
 End Sub
 
+
+
+
+
+
+
 Private Sub cmdKKM_Click()
-StatusKKM
-frmKKM.lblErrorKKM.Caption = gsErrorKKM ' = Drvfr.ResultCodeDescription
-frmKKM.lblStatusKKM.Caption = gs–ÂÊËÏ  Ã '= Drvfr.ECRModeDescription
-frmKKM.Show 1
-    
-
-
+If isExtKKM = False Then
+    StatusKKM
+    frmKKM.lblErrorKKM.Caption = gsErrorKKM ' = Drvfr.ResultCodeDescription
+    frmKKM.lblStatusKKM.Caption = gs–ÂÊËÏ  Ã '= Drvfr.ECRModeDescription
+    frmKKM.Show 1
+Else
+    Dim FilePath As String
+    FilePath = App.Path & "\  Ã\TVDonline.exe"
+    Shell (FilePath)
+End If
 End Sub
+
 
 Private Sub cmdStop_MouseUp(Button As Integer, Shift As Integer, X As Single, Y As Single)
 Dim s, s1 As String
@@ -3357,7 +3368,7 @@ End Sub
 Private Sub Form_Load()
   Dim i As Integer
   Dim s, s1 As String
-'ConnectKKM
+
   Left = 10
   Top = 700
   MaxId = 0
@@ -4157,7 +4168,7 @@ For i = 1 To 6
     Posylka = Posylka + Chr(rasrad(i))
 Next i
 
-MSComm1.Output = Posylka
+'MSComm1.Output = Posylka
 End If
 End Sub
 

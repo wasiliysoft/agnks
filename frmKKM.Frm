@@ -3,28 +3,28 @@ Begin VB.Form frmKKM
    BackColor       =   &H00000000&
    BorderStyle     =   0  'None
    Caption         =   "Form1"
-   ClientHeight    =   6210
-   ClientLeft      =   2445
-   ClientTop       =   810
-   ClientWidth     =   5985
-   Height          =   6615
-   Left            =   2385
+   ClientHeight    =   6750
+   ClientLeft      =   2400
+   ClientTop       =   3705
+   ClientWidth     =   5925
+   Height          =   7155
+   Left            =   2340
    LinkTopic       =   "Form1"
    LockControls    =   -1  'True
-   ScaleHeight     =   6210
-   ScaleWidth      =   5985
+   ScaleHeight     =   6750
+   ScaleWidth      =   5925
    ShowInTaskbar   =   0   'False
-   Top             =   465
-   Width           =   6105
+   Top             =   3360
+   Width           =   6045
    Begin Threed.SSPanel sspKKM 
-      Height          =   6135
+      Height          =   6705
       Left            =   30
       TabIndex        =   0
       Top             =   45
       Width           =   5925
       _Version        =   65536
       _ExtentX        =   10451
-      _ExtentY        =   10821
+      _ExtentY        =   11827
       _StockProps     =   15
       Caption         =   "ОСНОВНЫЕ  КАССОВЫЕ  ОПЕРАЦИИ "
       BackColor       =   -2147483633
@@ -50,11 +50,29 @@ Begin VB.Form frmKKM
             Italic          =   0   'False
             Strikethrough   =   0   'False
          EndProperty
-         Height          =   1590
+         Height          =   1900
          Left            =   180
          TabIndex        =   23
          Top             =   3800
          Width           =   5640
+         Begin VB.Label lblKassir 
+            Caption         =   "Кассир : "
+            BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   204
+               Weight          =   700
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            Height          =   300
+            Left            =   135
+            TabIndex        =   35
+            Top             =   1530
+            UseMnemonic     =   0   'False
+            Width           =   5400
+         End
          Begin VB.Label lblErrorKKM 
             BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
                Name            =   "MS Sans Serif"
@@ -204,7 +222,7 @@ Begin VB.Form frmKKM
          Height          =   630
          Left            =   4905
          TabIndex        =   22
-         Top             =   5400
+         Top             =   5800
          Width           =   930
       End
       Begin VB.TextBox txtKKM 
@@ -233,7 +251,7 @@ Begin VB.Form frmKKM
          Index           =   6
          Left            =   2610
          TabIndex        =   34
-         Top             =   5400
+         Top             =   5800
          Width           =   2265
          _Version        =   65536
          _ExtentX        =   3995
@@ -257,7 +275,7 @@ Begin VB.Form frmKKM
          Index           =   5
          Left            =   180
          TabIndex        =   33
-         Top             =   5400
+         Top             =   5800
          Width           =   2400
          _Version        =   65536
          _ExtentX        =   4233
@@ -912,30 +930,34 @@ Case 0 'продажа
                      & "Продолжить?", vbYesNo + vbQuestion + vbDefaultButton2, "ККМ")) Then
             'Оформление чека продажи
             DrvFR.Password = pass
+            DrvFR.CheckType = 1 'Операция - приход
             DrvFR.Quantity = dblQuantity
             DrvFR.Price = dblPrice
             DrvFR.Department = 1
-            DrvFR.Tax1 = 1
+            DrvFR.Tax1 = 11
             DrvFR.Tax2 = 0
             DrvFR.Tax3 = 0
             DrvFR.Tax4 = 0
-            DrvFR.StringForPrinting = "Газ природный"
-            DrvFR.Sale
+            DrvFR.StringForPrinting = "Газ природный (м.куб.)"
+            DrvFR.PaymentTypeSign = 4 'Признак способа расчета (Полный расчет)
+            DrvFR.PaymentItemSign = 1 'Признак предмета расчета (Товар)
+            DrvFR.FNOperation
+
             'Закрытие чека с печатью(отрезка по умалчанию выставляется в таблице свойств ККМ)
             DrvFR.Password = pass
             DrvFR.CheckSubTotal 'Подводим итог чека, т.е. в Summ1 заносим все Sale
             DrvFR.Password = pass
-            DrvFR.Summ1 = summ1
+            DrvFR.summ1 = summ1
             DrvFR.Summ2 = 0
             DrvFR.Summ3 = 0
             DrvFR.Summ4 = 0
             DrvFR.DiscountOnCheck = 0 'Скидок нет
-            DrvFR.Tax1 = 1
+            DrvFR.Tax1 = 11
             DrvFR.Tax2 = 0
             DrvFR.Tax3 = 0
             DrvFR.Tax4 = 0
-            DrvFR.StringForPrinting = "===================================="
-            DrvFR.CloseCheck
+            DrvFR.StringForPrinting = ""
+            DrvFR.FNCloseCheckEx
             giErrorKKM = DrvFR.ResultCode
             gsErrorKKM = DrvFR.ResultCodeDescription
         End If
@@ -1039,8 +1061,12 @@ End Sub
 
 Private Sub Form_Load()
 Dim i As Integer
+If isExtKKM = False Then
+    If pass = 0 Then
+        frmSelectKassir.Show 1
+    End If
+End If
 
-pass = 1
 dA = 0
 dB = 0
 dC = 0
@@ -1053,42 +1079,14 @@ With frmKKM
 
     .Left = 2385 '6000
     .Top = 450 '1700
-    .Height = 6300
-    .Width = 6000
-    .sspKKM.Left = 50
-    .sspKKM.Top = 50
-    .sspKKM.Height = 6200
-    .sspKKM.Width = 5900
+ '   .Height = 6300
+  '  .Width = 6000
+   ' .sspKKM.Left = 50
+ '   .sspKKM.Top = 50
+  '  .sspKKM.Height = 6200
+   ' .sspKKM.Width = 5900
 
-'    For i = 0 To 10
-'      .cmdCalc(i).Height = 600
-'      .cmdCalc(i).Width = 600
-'    Next i
-'    For i = 1 To 7 Step 3
-'      .cmdCalc(i).Left = 200
-'    Next i
-'    For i = 2 To 8 Step 3
-'      .cmdCalc(i).Left = 200 + .cmdCalc(1).Width
-'    Next i
-'    For i = 3 To 9 Step 3
-'      .cmdCalc(i).Left = 200 + .cmdCalc(1).Width * 2
-'    Next i
-'    For i = 1 To 3
-'      .cmdCalc(i).Top = 1200
-'    Next i
-'    For i = 4 To 6
-'      .cmdCalc(i).Top = 1200 + .cmdCalc(1).Width
-'    Next i
-'    For i = 7 To 9
-'      .cmdCalc(i).Top = 1200 + .cmdCalc(1).Width * 2
-'    Next i
-'
-'    .cmdCalc(0).Left = .cmdCalc(1).Left
-'    .cmdCalc(0).Width = .cmdCalc(1).Width * 2
-'    .cmdCalc(0).Top = .cmdCalc(7).Top + .cmdCalc(1).Height
-'    .cmdCalc(10).Left = .cmdCalc(3).Left
-'    .cmdCalc(10).Width = .cmdCalc(1).Width
-'    .cmdCalc(10).Top = .cmdCalc(0).Top
+
 End With
 
 End Sub

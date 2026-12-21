@@ -248,6 +248,37 @@ frmStart.MSComm1.Settings = "9600,O,8,1"
   frmStart.MSComm1.PortOpen = True
 End Sub
 
+Public Function isExtKKM()
+    isExtKKM = False
+    Dim FileNum As Integer
+    Dim FilePath As String
+    Dim LineContent As String
+    Dim lineNumber As Integer
+    FilePath = App.Path & "\TVDonline.txt"
+    
+    'On Error GoTo ErrorHandler
+    
+    FileNum = FreeFile
+    Open FilePath For Input As #FileNum
+    
+    Do While Not EOF(FileNum)
+        Line Input #FileNum, LineContent
+        ' Обработка строки
+        If lineNumber = 0 Then
+            If Trim(CStr(LineContent)) = "1" Then
+                isExtKKM = True
+            End If
+        End If
+    Loop
+    
+    Close #FileNum
+    Exit Function
+    
+ErrorHandler:
+    MsgBox "Ошибка при чтении файла: " & err.Description
+    If FileNum > 0 Then Close #FileNum
+End Function
+
 'Процедура обновляет информацию в окне статистики
 Public Sub RefreshStat()
 Dim i As Integer
@@ -807,6 +838,8 @@ If giStage1 = 1 Then
    End If
 End If
 End Function
+'
+'
 Public Sub InitAGNKS()
 Dim err As Integer
    gKv = 1     'масштабный коэффициент пересчёта в напряжение
@@ -870,7 +903,8 @@ Dim err As Integer
      'Если была ошибка связанная с журналом, то обнуляем его
 End If
 ' Для отладки !!!!!!!(отключить)
-ConnectKKM
+If isExtKKM = False Then ConnectKKM
+
 InitTablo
 s = ИниКонтроль()
 ResetExpenseCounter (1)
